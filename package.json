@@ -1,0 +1,28 @@
+{
+  "name": "online-shopping-qa-automation",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript UI and API test automation framework",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:ui": "playwright test --project=ui-chromium",
+    "test:api": "playwright test --project=api",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "qa-automation",
+    "playwright",
+    "typescript",
+    "test-automation"
+  ],
+  "author": "Nodir Buriev",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}
