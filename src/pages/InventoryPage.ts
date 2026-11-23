@@ -9,7 +9,7 @@ export class InventoryPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.items = page.locator(".inventory-item");
+        this.items = page.locator('[data-test="inventory-item"]');
         this.cartBadge = page.locator(".shopping_cart_badge");
         this.sortDropdown = page.locator("[data-test='product-sort-container']");
         this.prices = page.locator("inventory_item_price");
