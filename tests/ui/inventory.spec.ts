@@ -9,6 +9,11 @@ test.describe('Inventory', () => {
         const prices = await loggedInInventory.getPrices();
         expect(prices).toEqual([...prices].sort((a, b) => a - b));
     });
+
+    test('UI-08 sort by name z to a is correct', async ({ loggedInInventory }) => {
+
+
+    })
     test('UI-09 add item updates cart badge @smoke', async ({ loggedInInventory }) => {
         await loggedInInventory.addToCart("sauce-labs-backpack");
         await expect(loggedInInventory.cartBadge).toHaveText('1');

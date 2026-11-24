@@ -6,6 +6,8 @@ export class InventoryPage {
     readonly cartBadge: Locator;
     readonly sortDropdown: Locator;
     readonly prices: Locator;
+    readonly menuButton: Locator;
+    readonly logoutLink: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -13,6 +15,8 @@ export class InventoryPage {
         this.cartBadge = page.locator(".shopping_cart_badge");
         this.sortDropdown = page.locator("[data-test='product-sort-container']");
         this.prices = page.locator("inventory_item_price");
+        this.menuButton = page.locator('#react-burger-menu-btn');
+        this.logoutLink = page.locator('[data-test="logout-sidebar-link"]');
     }
 
     async expectLoaded() {
@@ -33,6 +37,10 @@ export class InventoryPage {
     async getPrices(): Promise<number[]> {
         const texts = await this.prices.allTextContents();
         return texts.map((t) => parseFloat(t.replace('$', '')));
+    }
+    async logout() {
+        await this.menuButton.click();
+        await this.logoutLink.click();
     }
 
 }

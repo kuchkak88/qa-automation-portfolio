@@ -12,6 +12,16 @@ test.describe('Login', () => {
         await loginPage.login(users.lockedOut.username, users.lockedOut.password);
         await loginPage.expectErrorMessage('Epic sadface: Sorry, this user has been locked out.')
     });
+    test('UI-03 empty username shows required error', async ({ loginPage }) => {
+        await loginPage.goto();
+        await loginPage.login(users.emptyUsername.username, users.standard.password);
+        await loginPage.expectErrorMessage("Epic sadface: Username is required");
+    });
+    test('UI-04 empty password shows required error', async ({ loginPage }) => {
+        await loginPage.goto();
+        await loginPage.login(users.emptyPassword.username, users.emptyPassword.password);
+        await loginPage.expectErrorMessage("Epic sadface: Password is required");
+    })
     test('UI-05 invalid credentials show error', async ({ loginPage }) => {
         await loginPage.goto();
         await loginPage.login(users.invalid.username, users.invalid.password);
