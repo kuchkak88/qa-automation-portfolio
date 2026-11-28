@@ -29,7 +29,7 @@ test.describe("Booking API", () => {
     const del = await client.deleteBooking(created.bookingid, token);
     expect(del.status()).toBe(201);
     const get = await client.getBooking(created.bookingid);
-    expect(get.status).toBe(404);
+    expect(get.status()).toBe(404);
   });
 
   test("API-09 update without token is forbidden", async () => {
