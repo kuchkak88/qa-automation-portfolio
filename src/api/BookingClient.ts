@@ -25,4 +25,14 @@ export class BookingClient {
       headers: { Cookie: `token=${token}` },
     });
   }
+  async getBookingIds() {
+    return this.request.get("/booking");
+  }
+
+  async partialUpdateBooking(id: number, body: object, token: string) {
+    return this.request.patch(`/booking/${id}`, {
+      data: body,
+      headers: { Cookie: `token=${token}`, Accept: "application/json" },
+    });
+  }
 }
