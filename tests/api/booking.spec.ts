@@ -1,8 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { BookingClient } from "../../src/api/BookingClient";
 import { validBooking } from "../../src/data/booking";
-import { request } from "node:http";
-import { create } from "node:domain";
+import { requireEnv } from "../../src/data/env";
 
 test.describe("Booking API", () => {
   let client: BookingClient;
@@ -10,19 +9,25 @@ test.describe("Booking API", () => {
 
   test.beforeEach(async ({ request }) => {
     client = new BookingClient(request);
-    const rest = await client.createToken("admin", "password123");
+    const rest = await client.createToken(
+      requireEnv("BOOKER_USER"),
+      requireEnv("BOOKER_PASSWORD"),
+    );
     token = (await rest.json()).token;
   });
   test("API-01 valid credentials return a token @smoke", async () => {
     expect(token).toBeTruthy();
   });
   test("API-02 invalid credentials are rejected", async () => {
-    const res = await client.createToken("admin", "wrongpassword");
+    const res = await client.createToken(
+      requireEnv("BOOKER_USER"),
+      "wrongpassword",
+    );
     const body = await res.json();
     expect(body.token).toBeUndefined();
     expect(body.reason).toBe("Bad credentials");
   });
-  test("API-03 returns list booking IDs @smoke", async () => {
+  test("API-03 returns list of booking IDs @smoke", async () => {
     const res = await client.getBookingIds();
     expect(res.status()).toBe(200);
     const body = await res.json();
