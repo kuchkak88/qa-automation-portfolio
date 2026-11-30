@@ -1,7 +1,14 @@
+import { requireEnv } from "./env";
 export const users = {
-    standard: { username: 'standard_user', password: 'secret_sauce' },
-    lockedOut: { username: 'locked_out_user', password: 'secret_sauce' },
-    invalid: { username: 'nobody', password: 'wrong' },
-    emptyUsername: { username: '', password: 'secret_sauce' },
-    emptyPassword: { username: 'visual_user', password: '' }
+  standard: {
+    username: requireEnv("SAUCE_USER"),
+    password: requireEnv("SAUCE_PASSWORD"),
+  },
+  lockedOut: {
+    username: requireEnv("SAUCE_LOCKED_USER"),
+    password: requireEnv("SAUCE_PASSWORD"),
+  },
+  invalid: { username: "nobody", password: "wrong" },
+  emptyUsername: { username: "", password: requireEnv("SAUCE_PASSWORD") },
+  emptyPassword: { username: requireEnv("SAUCE_VISUAL_USER"), password: "" },
 };
