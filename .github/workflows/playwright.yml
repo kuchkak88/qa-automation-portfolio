@@ -1,4 +1,11 @@
 name: Playwright Tests
+env:
+  SAUCE_USER: ${{ secrets.SAUCE_USER }}
+  SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+  SAUCE_LOCKED_USER: ${{ secrets.SAUCE_LOCKED_USER }}
+  SAUCE_VISUAL_USER: ${{ secrets.SAUCE_VISUAL_USER }}
+  BOOKER_USER: ${{ secrets.BOOKER_USER }}
+  BOOKER_PASSWORD: ${{ secrets.BOOKER_PASSWORD }}
 on:
   push:
     branches: [main, master]
