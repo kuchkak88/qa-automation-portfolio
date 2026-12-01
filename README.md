@@ -158,5 +158,5 @@ Observations made while testing the demo applications:
 
 ## About Me
 
-**Nodir Buriev** · QA Automation Engineer
+**Nodir Buriev** · QA Engineer
 [LinkedIn](https://www.linkedin.com/in/nodirburiev) · [Portfolio](https://github.com/kuchkak88/qa-automation-portfolio) · burievnodir@gmail.com
