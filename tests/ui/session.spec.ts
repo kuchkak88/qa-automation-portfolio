@@ -1,5 +1,4 @@
 import { test, expect } from "../../src/fixtures/test-fixtures";
-import { LoginPage } from "../../src/pages/LoginPage";
 
 test.describe("Session", () => {
   test("UI-14 logout returns to login page", async ({
@@ -11,6 +10,7 @@ test.describe("Session", () => {
     await expect(page).toHaveURL("/");
     await expect(page.locator('[data-test="login-button"]')).toBeVisible();
   });
+
   test("UI-15 basic access check only", async ({ page, loginPage }) => {
     await page.goto("/inventory.html");
 

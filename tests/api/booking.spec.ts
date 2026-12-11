@@ -15,9 +15,11 @@ test.describe("Booking API", () => {
     );
     token = (await rest.json()).token;
   });
+
   test("API-01 valid credentials return a token @smoke", async () => {
     expect(token).toBeTruthy();
   });
+
   test("API-02 invalid credentials are rejected", async () => {
     const res = await client.createToken(
       requireEnv("BOOKER_USER"),
@@ -27,6 +29,7 @@ test.describe("Booking API", () => {
     expect(body.token).toBeUndefined();
     expect(body.reason).toBe("Bad credentials");
   });
+
   test("API-03 returns list of booking IDs @smoke", async () => {
     const res = await client.getBookingIds();
     expect(res.status()).toBe(200);
@@ -35,6 +38,7 @@ test.describe("Booking API", () => {
     expect(body.length).toBeGreaterThan(0);
     expect(typeof body[0].bookingid).toBe("number");
   });
+
   test("API-04 create booking returns matching data @smoke", async () => {
     const res = await client.createBooking(validBooking);
     expect(res.status()).toBe(200);
@@ -42,12 +46,14 @@ test.describe("Booking API", () => {
     expect(body.bookingid).toBeGreaterThan(0);
     expect(body.booking).toMatchObject(validBooking);
   });
+
   test("API-05 returns the created booking", async () => {
     const created = await (await client.createBooking(validBooking)).json();
     const res = await client.getBooking(created.bookingid);
     expect(res.status()).toBe(200);
     expect(await res.json()).toMatchObject(validBooking);
   });
+
   test("API-06 update with token changes data", async () => {
     const created = await (await client.createBooking(validBooking)).json();
     const updated = { ...validBooking, firstname: "Bruce", totalprice: 250 };
@@ -55,6 +61,7 @@ test.describe("Booking API", () => {
     expect(res.status()).toBe(200);
     expect(await res.json()).toMatchObject(updated);
   });
+
   test("API-07 partial update changes only given fields", async () => {
     const created = await (await client.createBooking(validBooking)).json();
     const res = await client.partialUpdateBooking(
@@ -67,6 +74,7 @@ test.describe("Booking API", () => {
     expect(body.firstname).toBe("Bruce");
     expect(body.lastname).toBe(validBooking.lastname);
   });
+
   test("API-08 delete removes the booking", async () => {
     const created = await (await client.createBooking(validBooking)).json();
     const del = await client.deleteBooking(created.bookingid, token);
@@ -84,6 +92,7 @@ test.describe("Booking API", () => {
     );
     expect(res.status()).toBe(403);
   });
+
   test("API-10 non-existent ID returns 404", async () => {
     const res = await client.getBooking(99999999);
     expect(res.status()).toBe(404);

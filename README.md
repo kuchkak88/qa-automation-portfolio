@@ -76,14 +76,14 @@ cp .env.example .env
 
 Open `.env` and fill in the values. The applications under test publish their demo logins on their own sites, so no private credentials are involved:
 
-| Variable | Used for |
-|---|---|
-| `SAUCE_USER` | Sauce Demo standard user |
-| `SAUCE_PASSWORD` | Sauce Demo password (shared by all users) |
-| `SAUCE_LOCKED_USER` | Sauce Demo locked-out user |
+| Variable            | Used for                                    |
+| ------------------- | ------------------------------------------- |
+| `SAUCE_USER`        | Sauce Demo standard user                    |
+| `SAUCE_PASSWORD`    | Sauce Demo password (shared by all users)   |
+| `SAUCE_LOCKED_USER` | Sauce Demo locked-out user                  |
 | `SAUCE_VISUAL_USER` | Sauce Demo user for the empty-password case |
-| `BOOKER_USER` | Restful-Booker admin user |
-| `BOOKER_PASSWORD` | Restful-Booker admin password |
+| `BOOKER_USER`       | Restful-Booker admin user                   |
+| `BOOKER_PASSWORD`   | Restful-Booker admin password               |
 
 Then run the tests:
 
@@ -96,14 +96,14 @@ If a variable is missing, the run stops immediately with `Missing environment va
 
 ## Running Tests
 
-| Command | What it does |
-|---|---|
-| `npm test` | Runs everything: UI (Chromium and Firefox) and API |
-| `npm run test:smoke` | Runs only tests tagged `@smoke` |
-| `npm run test:ui` | Runs UI tests in Chromium |
-| `npm run test:api` | Runs API tests |
-| `npm run typecheck` | Type checks the project with TypeScript |
-| `npm run report` | Opens the last HTML report |
+| Command              | What it does                                       |
+| -------------------- | -------------------------------------------------- |
+| `npm test`           | Runs everything: UI (Chromium and Firefox) and API |
+| `npm run test:smoke` | Runs only tests tagged `@smoke`                    |
+| `npm run test:ui`    | Runs UI tests in Chromium                          |
+| `npm run test:api`   | Runs API tests                                     |
+| `npm run typecheck`  | Type checks the project with TypeScript            |
+| `npm run report`     | Opens the last HTML report                         |
 
 Run a single spec while developing:
 
@@ -115,13 +115,13 @@ npx playwright test tests/ui/checkout.spec.ts --project=ui-chromium
 
 The full plan, with priorities and status for every case, is in [docs/test-plan.md](docs/test-plan.md).
 
-| Area | Tests | Examples |
-|---|---|---|
-| Login | UI-01 to UI-05 | Valid login, locked-out user, empty fields, invalid credentials |
-| Inventory | UI-06 to UI-09 | Product count, sorting by price and name, add to cart |
-| Cart | UI-10, UI-11 | Remove item, cart keeps items after navigation |
-| Checkout | UI-12, UI-13 | Full purchase flow, missing postal code error |
-| Session | UI-14, UI-15 | Logout, blocked access without login |
+| Area        | Tests            | Examples                                                              |
+| ----------- | ---------------- | --------------------------------------------------------------------- |
+| Login       | UI-01 to UI-05   | Valid login, locked-out user, empty fields, invalid credentials       |
+| Inventory   | UI-06 to UI-09   | Product count, sorting by price and name, add to cart                 |
+| Cart        | UI-10, UI-11     | Remove item, cart keeps items after navigation                        |
+| Checkout    | UI-12, UI-13     | Full purchase flow, missing postal code error                         |
+| Session     | UI-14, UI-15     | Logout, blocked access without login                                  |
 | Booking API | API-01 to API-10 | Auth, create, read, update, partial update, delete, 403 and 404 cases |
 
 ## CI/CD
