@@ -1,4 +1,4 @@
-import { Page, Locator, expect } from '@playwright/test';
+import { Page, Locator, expect } from "@playwright/test";
 
 export class CheckoutPage {
   readonly page: Page;
@@ -28,15 +28,19 @@ export class CheckoutPage {
   async expectLoaded() {
     await expect(this.page).toHaveURL(/checkout-step-one\.html/);
   }
-  async fillInformation(info: { firstName: string; lastName: string; postalCode: string }) {
+  async fillInformation(info: {
+    firstName: string;
+    lastName: string;
+    postalCode: string;
+  }) {
     await this.firstNameField.fill(info.firstName);
     await this.lastNameField.fill(info.lastName);
     await this.postalCodeField.fill(info.postalCode);
   }
-  async cancelCheckout(){
+  async cancelCheckout() {
     await this.cancelButton.click();
   }
-  async continueCheckout(){
+  async continueCheckout() {
     await this.continueButton.click();
   }
   async finishOrder() {
