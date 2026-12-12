@@ -2,6 +2,12 @@ import { test, expect } from "@playwright/test";
 import { BookingClient } from "../../src/api/BookingClient";
 import { validBooking } from "../../src/data/booking";
 import { requireEnv } from "../../src/data/env";
+import {
+  authResponseSchema,
+  bookingIdListSchema,
+  bookingSchema,
+  createBookingResponseSchema,
+} from "../../src/data/schemas";
 
 test.describe("Booking API", () => {
   let client: BookingClient;
@@ -17,6 +23,11 @@ test.describe("Booking API", () => {
   });
 
   test("API-01 valid credentials return a token @smoke", async () => {
+    const res = await client.createToken(
+      requireEnv("BOOKER_USER"),
+      requireEnv("BOOKER_PASSWORD"),
+    );
+    authResponseSchema.parse(await res.json());
     expect(token).toBeTruthy();
   });
 
@@ -34,6 +45,7 @@ test.describe("Booking API", () => {
     const res = await client.getBookingIds();
     expect(res.status()).toBe(200);
     const body = await res.json();
+    bookingIdListSchema.parse(body);
     expect(Array.isArray(body)).toBe(true);
     expect(body.length).toBeGreaterThan(0);
     expect(typeof body[0].bookingid).toBe("number");
@@ -43,6 +55,7 @@ test.describe("Booking API", () => {
     const res = await client.createBooking(validBooking);
     expect(res.status()).toBe(200);
     const body = await res.json();
+    createBookingResponseSchema.parse(body);
     expect(body.bookingid).toBeGreaterThan(0);
     expect(body.booking).toMatchObject(validBooking);
   });
@@ -51,7 +64,9 @@ test.describe("Booking API", () => {
     const created = await (await client.createBooking(validBooking)).json();
     const res = await client.getBooking(created.bookingid);
     expect(res.status()).toBe(200);
-    expect(await res.json()).toMatchObject(validBooking);
+    const fetched = await res.json();
+    bookingSchema.parse(fetched);
+    expect(fetched).toMatchObject(validBooking);
   });
 
   test("API-06 update with token changes data", async () => {
