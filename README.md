@@ -15,6 +15,10 @@ End-to-end UI and API test automation framework covering an e-commerce web app (
 - **Test data cleanup:** bookings created by API tests are deleted after each test
 - **Failure evidence:** HTML report, screenshots, video, and traces on retry
 - **Type checking** with `tsc` as a separate step, so typos are caught before a browser launches
+- **Quality gates in CI:** type check, ESLint (with Playwright rules), and Prettier format check run before any browser starts, so cheap failures fail fast
+- **Schema validation:** API responses are validated against Zod schemas, so a renamed field or changed type fails the test and not only the fields I assert on
+- **Automated dependency updates:** Dependabot opens weekly pull requests for npm packages and GitHub Actions
+- **Least-privilege pipeline:** the workflow has read-only permissions, scopes credentials to the test step only, caches npm packages, and cancels superseded runs
 
 ## Tech Stack
 
@@ -140,6 +144,9 @@ To run the pipeline on your own fork, add the six variables above as repository 
 - **Credentials from the environment.** `requireEnv` fails fast with a clear message instead of letting a test time out on an undefined value.
 - **Separate type checking.** Playwright transpiles TypeScript without checking types, so `npm run typecheck` is a distinct step that catches wrong imports and misspelled names early.
 - **Data cleanup.** API tests record every booking they create and delete it afterwards, even when an assertion fails.
+- **Lint as a safety net.** The Playwright ESLint plugin flags tests with no assertions. It caught a sorting test that passed without checking anything, which is why linting runs on every push.
+- **Schemas next to value checks.** Zod schemas verify the shape and types of API responses, while `toMatchObject` verifies the values. Each catches failures the other would miss.
+- **Secrets only where needed.** Credentials are passed to the test step alone, so install and lint steps, and the third-party actions they use, never see them. Dependabot has its own copy of the secrets, since its pull requests can't read the regular ones.
 
 ## Findings
 
@@ -150,8 +157,9 @@ Observations made while testing the demo applications:
 
 ## Future Improvements
 
+- Reuse a saved login session to speed up UI tests
+- Publish the HTML report to GitHub Pages
 - Allure reporting with trend history
-- Schema validation for API responses
 - Dockerized test runs
 - Accessibility checks with `@axe-core/playwright`
 - Sample defect reports in `docs/bugs/`
