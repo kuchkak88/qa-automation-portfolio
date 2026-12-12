@@ -1,18 +1,20 @@
 name: Playwright Tests
-env:
-  SAUCE_USER: ${{ secrets.SAUCE_USER }}
-  SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
-  SAUCE_LOCKED_USER: ${{ secrets.SAUCE_LOCKED_USER }}
-  SAUCE_VISUAL_USER: ${{ secrets.SAUCE_VISUAL_USER }}
-  BOOKER_USER: ${{ secrets.BOOKER_USER }}
-  BOOKER_PASSWORD: ${{ secrets.BOOKER_PASSWORD }}
+
 on:
   push:
     branches: [main, master]
   pull_request:
     branches: [main, master]
   schedule:
-    - cron: "0 6 * * 1" #weekly run
+    - cron: "0 6 * * 1" # weekly run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     timeout-minutes: 20
@@ -21,7 +23,8 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: 24.21.0
+          node-version: 24
+          cache: npm
       - name: Install dependencies
         run: npm ci
       - name: Type check
@@ -30,9 +33,16 @@ jobs:
         run: npm run lint
       - name: Format check
         run: npm run format:check
-      - name: Install Playwright Browsers
+      - name: Install Playwright browsers
         run: npx playwright install --with-deps
       - name: Run Playwright tests
+        env:
+          SAUCE_USER: ${{ secrets.SAUCE_USER }}
+          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+          SAUCE_LOCKED_USER: ${{ secrets.SAUCE_LOCKED_USER }}
+          SAUCE_VISUAL_USER: ${{ secrets.SAUCE_VISUAL_USER }}
+          BOOKER_USER: ${{ secrets.BOOKER_USER }}
+          BOOKER_PASSWORD: ${{ secrets.BOOKER_PASSWORD }}
         run: npx playwright test
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
