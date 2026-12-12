@@ -11,12 +11,16 @@ test.describe("Session", () => {
     await expect(page.locator('[data-test="login-button"]')).toBeVisible();
   });
 
-  test("UI-15 basic access check only", async ({ page, loginPage }) => {
-    await page.goto("/inventory.html");
+  test.describe("without a saved session", () => {
+    test.use({ storageState: { cookies: [], origins: [] } });
 
-    await expect(page).toHaveURL("/");
-    await loginPage.expectErrorMessage(
-      "Epic sadface: You can only access '/inventory.html' when you are logged in.",
-    );
+    test("UI-15 basic access check only", async ({ page, loginPage }) => {
+      await page.goto("/inventory.html");
+
+      await expect(page).toHaveURL("/");
+      await loginPage.expectErrorMessage(
+        "Epic sadface: You can only access '/inventory.html' when you are logged in.",
+      );
+    });
   });
 });

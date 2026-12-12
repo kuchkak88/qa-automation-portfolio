@@ -2,6 +2,8 @@ import { test } from "../../src/fixtures/test-fixtures";
 import { users } from "../../src/data/users";
 
 test.describe("Login", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
   test("UI-01 valid user reaches inventory @smoke", async ({
     loginPage,
     inventoryPage,
