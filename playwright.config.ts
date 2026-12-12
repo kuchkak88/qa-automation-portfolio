@@ -40,23 +40,31 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name: "setup",
+      testDir: "./tests",
+      testMatch: /auth\.setup\.ts/,
+      use: { baseURL: "https://www.saucedemo.com" },
+    },
+    {
       name: "ui-chromium",
       testDir: "./tests/ui",
+      dependencies: ["setup"],
       use: {
         ...devices["Desktop Chrome"],
         baseURL: "https://www.saucedemo.com",
+        storageState: "playwright/.auth/user.json",
       },
     },
-
     {
       name: "ui-firefox",
       testDir: "./tests/ui",
+      dependencies: ["setup"],
       use: {
         ...devices["Desktop Firefox"],
         baseURL: "https://www.saucedemo.com",
+        storageState: "playwright/.auth/user.json",
       },
     },
-
     {
       name: "api",
       testDir: "./tests/api",

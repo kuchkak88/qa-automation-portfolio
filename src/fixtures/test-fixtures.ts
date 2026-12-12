@@ -1,7 +1,6 @@
 import { test as base } from "@playwright/test";
 import { LoginPage } from "../pages/LoginPage";
 import { InventoryPage } from "../pages/InventoryPage";
-import { users } from "../data/users";
 
 type Fixtures = {
   loginPage: LoginPage;
@@ -16,9 +15,7 @@ export const test = base.extend<Fixtures>({
     await use(new InventoryPage(page));
   },
   loggedInInventory: async ({ page }, use) => {
-    const login = new LoginPage(page);
-    await login.goto();
-    await login.login(users.standard.username, users.standard.password);
+    await page.goto("/inventory.html");
     await use(new InventoryPage(page));
   },
 });
