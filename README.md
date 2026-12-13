@@ -20,6 +20,7 @@ End-to-end UI and API test automation framework covering an e-commerce web app (
 - **Schema validation:** API responses are validated against Zod schemas, so a renamed field or changed type fails the test and not only the fields I assert on
 - **Automated dependency updates:** Dependabot opens weekly pull requests for npm packages and GitHub Actions
 - **Least-privilege pipeline:** the workflow has read-only permissions, scopes credentials to the test step only, caches npm packages, and cancels superseded runs
+- **Tests-report:** Live test report published to GitHub Pages on every push to main
 
 ## Tech Stack
 
@@ -27,7 +28,7 @@ Playwright Test · TypeScript · Node.js · GitHub Actions · dotenv
 
 ## Reports and CI
 
-<!-- Add your screenshots to docs/screenshots/ and keep or rename these paths -->
+**[View the latest test report](https://kuchkak88.github.io/qa-automation-portfolio/)**, published automatically from `main` on every push.
 
 ![Playwright HTML report](docs/screenshots/playwright-report.png)
 
@@ -160,7 +161,6 @@ Observations made while testing the demo applications:
 
 ## Future Improvements
 
-- Publish the HTML report to GitHub Pages
 - Allure reporting with trend history
 - Dockerized test runs
 - Accessibility checks with `@axe-core/playwright`
