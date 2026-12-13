@@ -28,6 +28,7 @@ applications: Sauce Demo (UI) and Restful-Booker (API).
 - **Independence:** each test sets up its own state and does not rely on order
 - **Data:** test data lives in `src/data/`, separate from test logic
 - **Locators:** `data-test` attributes first, then roles and labels
+- **Session reuse:** a setup step logs in once and saves the session. Login (UI-01 to UI-05) and unauthenticated-access (UI-15) tests opt out and start with a clean browser
 
 ## 4. Environments
 

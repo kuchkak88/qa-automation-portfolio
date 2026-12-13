@@ -6,7 +6,8 @@ End-to-end UI and API test automation framework covering an e-commerce web app (
 
 ## Highlights
 
-- **40 test runs:** 15 UI tests on two browsers (Chromium and Firefox) plus 10 API tests
+- **25 tests, 40 runs:** 15 UI tests on two browsers (Chromium and Firefox) plus 10 API tests, with one shared login setup step (41 results in the CI log)
+- **Login once, reuse the session:** a setup project logs in a single time and saves the browser state, so UI tests start already signed in instead of repeating the login form
 - **Page Object Model** for the UI layer and a **client class** for the API layer
 - **Custom Playwright fixtures** that handle login setup, so tests stay short and readable
 - **Smoke and regression suites** selected with `@smoke` tags
@@ -54,6 +55,7 @@ qa-automation-portfolio/
 │       ├── InventoryPage.ts
 │       └── LoginPage.ts
 ├── tests/
+│   ├── auth.setup.ts                  # Logs in once and saves the session
 │   ├── api/booking.spec.ts
 │   └── ui/
 │       ├── cart.spec.ts
@@ -147,6 +149,7 @@ To run the pipeline on your own fork, add the six variables above as repository 
 - **Lint as a safety net.** The Playwright ESLint plugin flags tests with no assertions. It caught a sorting test that passed without checking anything, which is why linting runs on every push.
 - **Schemas next to value checks.** Zod schemas verify the shape and types of API responses, while `toMatchObject` verifies the values. Each catches failures the other would miss.
 - **Secrets only where needed.** Credentials are passed to the test step alone, so install and lint steps, and the third-party actions they use, never see them. Dependabot has its own copy of the secrets, since its pull requests can't read the regular ones.
+- **Shared login with opt-out.** A setup project logs in once and saves the session, and the setup asserts that login succeeded before saving, so a failed login can't silently poison every test. The saved state contains cookies, so it is gitignored. Tests about login and access control opt out and start with a clean browser.
 
 ## Findings
 
@@ -157,7 +160,6 @@ Observations made while testing the demo applications:
 
 ## Future Improvements
 
-- Reuse a saved login session to speed up UI tests
 - Publish the HTML report to GitHub Pages
 - Allure reporting with trend history
 - Dockerized test runs
