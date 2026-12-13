@@ -12,6 +12,7 @@ import {
 test.describe("Booking API", () => {
   let client: BookingClient;
   let token: string;
+  let invalidToken: string;
 
   test.beforeEach(async ({ request }) => {
     client = new BookingClient(request);
