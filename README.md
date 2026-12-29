@@ -81,7 +81,7 @@ npx playwright install --with-deps
 cp .env.example .env
 ```
 
-Open `.env` and fill in the values. The applications under test publish their demo logins on their own sites, so no private credentials are involved:
+Open your `.env`, then fill in the values below. Both applications under test are public demo sites, so no private credentials are involved:
 
 | Variable            | Value             | Used for                                     |
 | ------------------- | ----------------- | -------------------------------------------- |
@@ -92,7 +92,14 @@ Open `.env` and fill in the values. The applications under test publish their de
 | `BOOKER_USER`       | `admin`           | Restful-Booker admin user                    |
 | `BOOKER_PASSWORD`   | `password123`     | Restful-Booker admin password                |
 
-These are the public demo credentials that both sites publish for testing, so they are safe to list here. Sauce Demo shows its usernames and password on its own login page, and Restful-Booker documents the admin login in its API docs.
+```text
+SAUCE_USER=standard_user
+SAUCE_PASSWORD=secret_sauce
+SAUCE_LOCKED_USER=locked_out_user
+SAUCE_VISUAL_USER=visual_user
+BOOKER_USER=admin
+BOOKER_PASSWORD=password123
+```
 
 Then run the tests:
 
