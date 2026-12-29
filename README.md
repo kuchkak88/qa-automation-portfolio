@@ -83,14 +83,16 @@ cp .env.example .env
 
 Open `.env` and fill in the values. The applications under test publish their demo logins on their own sites, so no private credentials are involved:
 
-| Variable            | Used for                                    |
-| ------------------- | ------------------------------------------- |
-| `SAUCE_USER`        | Sauce Demo standard user                    |
-| `SAUCE_PASSWORD`    | Sauce Demo password (shared by all users)   |
-| `SAUCE_LOCKED_USER` | Sauce Demo locked-out user                  |
-| `SAUCE_VISUAL_USER` | Sauce Demo user for the empty-password case |
-| `BOOKER_USER`       | Restful-Booker admin user                   |
-| `BOOKER_PASSWORD`   | Restful-Booker admin password               |
+| Variable            | Value             | Used for                                     |
+| ------------------- | ----------------- | -------------------------------------------- |
+| `SAUCE_USER`        | `standard_user`   | Sauce Demo standard user                     |
+| `SAUCE_PASSWORD`    | `secret_sauce`    | Sauce Demo password, shared by all its users |
+| `SAUCE_LOCKED_USER` | `locked_out_user` | Sauce Demo locked-out user                   |
+| `SAUCE_VISUAL_USER` | `visual_user`     | Sauce Demo user for the empty-password case  |
+| `BOOKER_USER`       | `admin`           | Restful-Booker admin user                    |
+| `BOOKER_PASSWORD`   | `password123`     | Restful-Booker admin password                |
+
+These are the public demo credentials that both sites publish for testing, so they are safe to list here. Sauce Demo shows its usernames and password on its own login page, and Restful-Booker documents the admin login in its API docs.
 
 Then run the tests:
 
